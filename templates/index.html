@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Social Media Analytics Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>📊 Social Media Analytics Dashboard</h1>
+
+<div class="cards" id="summaryCards"></div>
+
+<div class="charts">
+    <div class="chart-box">
+        <h3>Follower Growth</h3>
+        <canvas id="followerChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <h3>Engagement per Post (Likes)</h3>
+        <canvas id="engagementChart"></canvas>
+    </div>
+</div>
+
+<h2>Add a New Post</h2>
+<form id="postForm">
+    <input type="text" id="platform" placeholder="Platform (Instagram/YouTube)" required>
+    <input type="text" id="caption" placeholder="Caption" required>
+    <input type="number" id="likes" placeholder="Likes" required>
+    <input type="number" id="comments" placeholder="Comments" required>
+    <input type="number" id="shares" placeholder="Shares" required>
+    <input type="date" id="post_date" required>
+    <button type="submit">Add Post</button>
+</form>
+
+<h2>All Posts</h2>
+<table id="postsTable">
+    <thead>
+        <tr>
+            <th>Platform</th><th>Caption</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Date</th><th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
